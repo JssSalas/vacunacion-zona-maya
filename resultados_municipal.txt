@@ -1,0 +1,14 @@
+Q.Roo: suma estatal SESA (19-oct-2022) 3,549,858 dosis vs federal <= oct-2022 3,389,027 (+4.75%)
+Q.Roo: suma estatal SESA (19-oct-2022) 3,549,858 dosis vs federal total (feb-2024) 3,397,556 (+4.48%)
+Q.Roo: dosis/100 hab estatal 191.1
+  resto: Cozumel, Isla Mujeres, Othón P. Blanco, Benito Juárez, Solidaridad, Tulum, Bacalar, Puerto Morelos -> 191.2 dosis/100; 2.73 dosis por adulto; pob 18+: 70.2%; HLI ponderado 8.0%
+  zona maya (HLI>=30%): Felipe Carrillo Puerto, José María Morelos, Lázaro Cárdenas -> 189.5 dosis/100; 2.99 dosis por adulto; pob 18+: 63.4%; HLI ponderado 52.8%
+  Spearman dosis/100 vs pct_hli: rho=-0.28, p=0.40
+  Spearman dosis/100 vs pct_rural: rho=0.05, p=0.89
+  Spearman dosis/100 vs pct_18mas: rho=0.35, p=0.28
+  Spearman dosis/adulto (18+) vs pct_hli: rho=0.30, p=0.37
+  Sensibilidad sin Benito Juárez y Cozumel: rho HLI=-0.15, p=0.70
+Chiapas estatal: HLI 28.2%, rural 50.8%
+Distrito II: pob 784,650 (14.2% del estado), HLI 71.9%, rural 58.9%
+Tenejapa HLI 97.7% rural 82.4%; Chanal HLI 98.5% rural 30.3%; Ocosingo HLI 73.2% rural 68.3%
+77 de 124 municipios con cobertura <65% en 18+ al 29-ene-2022 (IMSS); lista no publicada

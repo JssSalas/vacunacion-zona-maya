@@ -1,0 +1,106 @@
+# Informe de reproducción, auditoría y resultados: vacunación contra COVID-19 en la zona maya (México y Guatemala)
+
+> **Resumen ejecutivo:** Ambos scripts originales se reprodujeron sin errores y generaron **coincidencias exactas byte a byte** frente a los tres archivos CSV de referencia (`mexico_entidades.csv`, `qroo_municipal_dosis.csv` y `chiapas_puntos_oficiales.csv`). La auditoría detectó discrepancias de fechas/etiquetas, un comentario invertido en el índice de concentración, pequeños detalles metodológicos (denominadores mezclados en Guatemala, omisión de `r3`, comparación no contemporánea en Quintana Roo) y solapamientos/recortes visuales en las Figuras 3 y 4. Se preservaron los originales en `originales/` y se generaron versiones auditadas y corregidas junto con notebooks listos para Google Colab.
+
+---
+
+## 1. Verificación de reproducibilidad
+
+| Archivo de salida | Comparación contra referencia previa | Estado |
+| :--- | :--- | :--- |
+| `data/mexico_entidades.csv` | `diff -u` contra `referencia/mexico_entidades.csv` | Coincidencia exacta (byte a byte) |
+| `data/qroo_municipal_dosis.csv` | `diff -u` contra `referencia/qroo_municipal_dosis.csv` | Coincidencia exacta (byte a byte) |
+| `data/chiapas_puntos_oficiales.csv` | `diff -u` contra `referencia/chiapas_puntos_oficiales.csv` | Coincidencia exacta (byte a byte) |
+| `data/guatemala_departamentos.csv` | Reconstruido desde `mspas_municipal_raw.csv` (340 municipios, 22 departamentos) | Sin referencia previa; auditado contra valores internos |
+
+**Validación cruzada de insumos crudos:**
+- `etn.xlsx` (hoja `02`): la suma de las 32 entidades (`119,976,584` hab. de 3+ años; `7,364,645` HLI) coincide exactamente con la fila nacional (`Estados Unidos Mexicanos`).
+- `pob.xlsx` (hoja `01`): la suma de las 32 entidades (`126,014,024` hab.; `26,983,528` en localidades `<2,500` hab., cols. `3–6`) coincide exactamente con la fila nacional.
+- `mxvac.xlsx` (hoja `DATA_SET`): `3,325` filas, `0` nulos, `0` duplicados, `32` entidades, rango **dic-2020 a feb-2024** (`211,638,039` dosis totales; `210,377,024` hasta abr-2023).
+- `municipios_inegi2020_peninsula_chiapas.csv`: diferencia exacta de **`0`** en población total y HLI frente a `etn.xlsx` y `pob.xlsx` en Campeche (12 mun.), Chiapas (124 mun.), Quintana Roo (11 mun.) y Yucatán (106 mun.). Los 18 municipios del Distrito de Salud II de Chiapas se emparejan 18/18.
+
+---
+
+## 2. Hallazgos de auditoría y correcciones aplicadas
+
+### 2.1 Etiquetas, fechas y comentarios
+
+| Hallazgo | Evidencia | Acción aplicada |
+| :--- | :--- | :--- |
+| **Fecha inconsistente en Guatemala (MSPAS)** | En `analisis_original.py`, línea 27 indica `corte 1-may-2023`, pero el eje Y de la Figura 3 (línea 91) dice `corte 10-ago-2026` y el pie dice `(2026)`. `mspas_municipal_raw.csv` no incluye columna de fecha. Al contrastar los valores manuales contra el CSV, la diferencia máx. es `0.39 pp` en `d1` y `0.62 pp` en `esq` (compatible con redondeo y diferencia poblacional). | **Confirmado por el usuario:** se unificó la etiqueta de la Figura 3B y el pie al **`corte 1-may-2023`** (corrigiendo `10-ago-2026`). |
+| **Fin truncado/rezagado de series OWID** | `owid1.csv` y `owid2.csv` terminan el **`2022-10-07`** en México y el **`2023-12-29`** en Guatemala. El script original cortaba la Figura 1 en `2023-06-30` e imprimía el dato de México del `2022-10-07` (`75.6% / 63.6%`) como si fuera `2022-12-31` y `2023-04-30`. | Se extendió la Figura 1 hasta ene-2024 marcando el fin real de México (`7-oct-2022`), y la impresión tabular ahora muestra `dato_real` y marca `[dato rezagado]` si supera 14 días. |
+| **Comentario invertido en índice de concentración `ci()`** | Línea 58 decía `negativo = concentrado en menos indígenas`, pero al ordenar `ascending=False` (`r≈0` = más indígena, `r≈1` = menos indígena), un **`CI` positivo** (`+0.027` MX, `+0.079` GT) significa mayor cobertura en áreas *menos* indígenas. | Se corrigió el comentario en `analisis.py` (la fórmula y los signos numéricos ya seguían la convención estándar de equidad). |
+| **Advertencias y portabilidad** | Faltaba crear `data/` y `fig/` y se usaba `.sum(1)` (obsoleto en pandas 3/4). | Se añadieron `os.makedirs(..., exist_ok=True)` y `.sum(axis=1)`. |
+
+### 2.2 Auditoría metodológica y anomalías en datos crudos
+
+1. **Datos transcritos en código sin archivo fuente adjunto:**
+   - `cob1_dic21` (México, SSA 10-dic-2021) en `analisis.py`.
+   - `dosis` por municipio de Quintana Roo (SESA 19-oct-2022) y `puntos` de Chiapas (IMSS/SSA) en `analisis_municipal.py` (con URLs de referencia documentadas en los scripts).
+2. **Denominadores mezclados en Guatemala (`pob` INE 2018 vs. `poblacion` MSPAS):**
+   - Totales muy cercanos (`14,901,286` vs. `14,853,007`, `-0.32%`), pero por departamento oscilan entre `-7.34%` (Chiquimula) y `+7.90%` (Sacatepéquez).
+   - Impacto mínimo en resultados: con pesos MSPAS, `gt_maya_d1` pasa de `50.8%` a `51.1%` y el coeficiente WLS de `pct_maya` pasa de `-0.068` (`p=0.267`) a `-0.066` (`p=0.288`).
+3. **Columna `r3` omitida y redondeo previo en `d100` de Guatemala:**
+   - `mspas_municipal_raw.csv` incluye `15,699` dosis `r3`. Diferencia máx. por redondeo intermedio: `0.14 pp`; al incluir `r3`: `0.51 pp` (Petén). Se conservó `d100` sin redondeo intermedio y se agregó `d100_con_r3`.
+4. **Anomalías esperables por registro administrativo en MSPAS:**
+   - **11 municipios** presentan `d1 > poblacion` (destaca Ciudad de Guatemala: `1,569,345` dosis vs. `1,089,167` hab., típico de vacunación por lugar de aplicación y no de residencia).
+   - **2 municipios** presentan `esq > d1` (Sololá: `989` vs. `936`; Petén: `22,831` vs. `20,193`, probable efecto de vacunas monodosis).
+5. **Salto de abril de 2022 en Campeche (`mxvac.xlsx`):**
+   - Campeche registró **`309,218` dosis** en abril de 2022 (`309,146` de `AstraZeneca Adulto`), frente a `27,641` en marzo y `12,456` en mayo — fue la 3.ª entidad con más dosis aplicadas del país ese mes (posible carga atrasada o campaña concentrada). Se anotó en la Figura 2.
+6. **Comparación federal y estructura etaria en Quintana Roo:**
+   - El acumulado SESA al 19-oct-2022 (`3,549,858` dosis) es **`+4.75%`** mayor que el corte federal equivalente (`<= oct-2022`, `3,389,027`) y `+4.48%` mayor que el total federal acumulado hasta feb-2024 (`3,397,556`).
+   - La zona maya tiene menor dosis/100 hab. (`189.5` vs. `191.2`, `ρ=-0.28, p=0.40`), pero **mayor dosis por adulto `18+`** (`2.99` vs. `2.73`, `ρ=+0.30, p=0.37`), lo cual se explica por una estructura etaria más joven (`63.4%` de población `18+` vs. `70.2%` en el resto).
+
+---
+
+## 3. Síntesis de resultados estadísticos
+
+### 3.1 Correlaciones de Spearman y brechas ponderadas
+
+| Indicador | México (32 entidades) | Guatemala (22 deptos.) |
+| :--- | :--- | :--- |
+| Spearman % indígena vs. cobertura 1.ª dosis | `ρ = -0.286` (`p = 0.1123`) | `ρ = -0.318` (`p = 0.1494`) |
+| Spearman % indígena vs. dosis/100 hab. | `ρ = -0.232` (`p = 0.2020`) | `ρ = -0.312` (`p = 0.1571`; con `r3`: `-0.303`, `p=0.1701`) |
+| Spearman % indígena vs. esquema completo | — | `ρ = -0.328` (`p = 0.1361`) |
+| Spearman % rural vs. cobertura 1.ª dosis | **`ρ = -0.372` (`p = 0.0362`)** | **`ρ = -0.530` (`p = 0.0111`)** |
+| Cobertura zona maya vs. resto (1.ª dosis) | `78.0%` vs. `86.7%` (**`-8.7 pp`**) | `50.8%` vs. `65.7%` (**`-14.9 pp`**) |
+| Dosis/100 hab. zona maya vs. resto | `139.4` vs. `170.1` (**`-30.7`**) | `111.2` vs. `152.9` (**`-41.7`**) |
+| Índice de concentración (`CI`, positivo = favorece menos indígenas) | **`+0.027`** | **`+0.079`** |
+
+### 3.2 Regresiones WLS ponderadas por población (convencional vs. robusta HC3)
+
+- **México** (`cob1_dic21 ~ pct_hli + pct_rural`, `R² = 0.537`, `VIF = 1.55`, `n = 32`):
+  - `Intercept`: `+94.03`
+  - `pct_hli`: **`-0.398`** (SE conv. `0.197`, `p = 0.052` | SE `HC3` `0.243`, `p = 0.101`)
+  - `pct_rural`: **`-0.269`** (SE conv. `0.111`, `p = 0.021` | SE `HC3` `0.137`, `p = 0.050`)
+- **Guatemala** (`d1 ~ pct_maya + pct_rural`, `R² = 0.790`, `VIF = 1.06`, `n = 22`):
+  - `Intercept`: `+88.74`
+  - `pct_maya`: **`-0.068`** (SE conv. `0.060`, `p = 0.267` | SE `HC3` `0.074`, `p = 0.354`)
+  - `pct_rural`: **`-0.566`** (SE conv. `0.085`, `p < 0.001` | SE `HC3` `0.241`, `p = 0.019`)
+
+En ambos países, una vez ajustada la ruralidad (y especialmente con errores robustos `HC3`), **el porcentaje rural concentra la asociación estadísticamente más fuerte con la menor cobertura**, aunque en México el gradiente por lengua indígena mantiene magnitud relevante (`-0.40 pp` por cada `1 pp` de HLI) impulsado en buena medida por Chiapas (`61%` de cobertura, `1.78%` de dosis nacionales frente a `4.40%` de población) y Oaxaca (`70%`).
+
+---
+
+## 4. Figuras verificadas y corregidas
+
+````carousel
+![Figura 1. Cobertura nacional de vacunación contra COVID-19](fig/fig1_nacional.png)
+<!-- slide -->
+![Figura 2. Dosis acumuladas en las entidades de la zona maya de México](fig/fig2_mx_series.png)
+<!-- slide -->
+![Figura 3. Proporción de población indígena y cobertura por unidad subnacional](fig/fig3_gradiente.png)
+<!-- slide -->
+![Figura 4. Análisis municipal de Quintana Roo y puntos oficiales de Chiapas](fig/fig4_municipal.png)
+````
+
+---
+
+## 5. Estado para publicación en Google Drive, Colab y GitHub
+
+Ya están listos localmente en `/home/antigravity/vacunacion-zona-maya/`:
+- Scripts auditados: `analisis.py`, `analisis_municipal.py` (y respaldos intactos en `originales/`).
+- Notebooks listos para Google Colab: `notebooks/analisis_subnacional_mx_gt.ipynb` y `notebooks/analisis_municipal_qroo_chiapas.ipynb`.
+- Datos, salidas de referencia, figuras originales y corregidas, `resultados.txt`, `resultados_municipal.txt`, `requirements.txt` y `README.md`.
+
+**Siguiente paso:** conectar los plugins de Google Drive y GitHub para crear la carpeta del proyecto en Drive, subir todos los entregables y notebooks, crear el repositorio en GitHub y añadir enlaces directos **Open in Colab**.

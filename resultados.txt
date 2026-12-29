@@ -1,0 +1,168 @@
+=== CORRELACIONES DE SPEARMAN ===
+mx_hli_cob: rho=-0.286 p=0.1123
+mx_hli_d100: rho=-0.232 p=0.2020
+mx_rural_cob: rho=-0.372 p=0.0362
+gt_maya_d1: rho=-0.318 p=0.1494
+gt_maya_esq: rho=-0.328 p=0.1361
+gt_rural_d1: rho=-0.530 p=0.0111
+gt_maya_d100: rho=-0.312 p=0.1571
+gt_maya_d100_con_r3: rho=-0.303 p=0.1701
+
+=== PROMEDIOS PONDERADOS E ÍNDICE DE CONCENTRACIÓN ===
+mx_maya_cob: 78.046
+mx_resto_cob: 86.710
+mx_maya_d100: 139.437
+mx_resto_d100: 170.126
+gt_maya_d1: 50.797
+gt_resto_d1: 65.675
+gt_maya_d1_pesos_mspas: 51.067
+gt_resto_d1_pesos_mspas: 66.233
+gt_maya_esq: 38.689
+gt_resto_esq: 53.435
+gt_maya_d100: 111.232
+gt_resto_d100: 152.894
+ci_mx: 0.027
+ci_gt: 0.079
+
+VIF México (pct_hli, pct_rural): 1.55
+VIF Guatemala (pct_maya, pct_rural): 1.06
+
+=== WLS MÉXICO (errores convencionales) ===
+                            WLS Regression Results                            
+==============================================================================
+Dep. Variable:             cob1_dic21   R-squared:                       0.537
+Model:                            WLS   Adj. R-squared:                  0.505
+Method:                 Least Squares   F-statistic:                     16.83
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):           1.40e-05
+Time:                        20:31:35   Log-Likelihood:                -107.81
+No. Observations:                  32   AIC:                             221.6
+Df Residuals:                      29   BIC:                             226.0
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     94.0289      2.082     45.154      0.000      89.770      98.288
+pct_hli       -0.3981      0.197     -2.023      0.052      -0.801       0.004
+pct_rural     -0.2690      0.111     -2.431      0.021      -0.495      -0.043
+==============================================================================
+Omnibus:                        0.957   Durbin-Watson:                   2.148
+Prob(Omnibus):                  0.620   Jarque-Bera (JB):                0.523
+Skew:                          -0.313   Prob(JB):                        0.770
+Kurtosis:                       3.013   Cond. No.                         49.8
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+=== WLS MÉXICO (errores robustos HC3) ===
+                            WLS Regression Results                            
+==============================================================================
+Dep. Variable:             cob1_dic21   R-squared:                       0.537
+Model:                            WLS   Adj. R-squared:                  0.505
+Method:                 Least Squares   F-statistic:                     6.422
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):            0.00491
+Time:                        20:31:35   Log-Likelihood:                -107.81
+No. Observations:                  32   AIC:                             221.6
+Df Residuals:                      29   BIC:                             226.0
+Df Model:                           2                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     94.0289      3.111     30.223      0.000      87.931     100.127
+pct_hli       -0.3981      0.243     -1.638      0.101      -0.875       0.078
+pct_rural     -0.2690      0.137     -1.958      0.050      -0.538       0.000
+==============================================================================
+Omnibus:                        0.957   Durbin-Watson:                   2.148
+Prob(Omnibus):                  0.620   Jarque-Bera (JB):                0.523
+Skew:                          -0.313   Prob(JB):                        0.770
+Kurtosis:                       3.013   Cond. No.                         49.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== WLS GUATEMALA (pesos INE 2018, errores convencionales) ===
+                            WLS Regression Results                            
+==============================================================================
+Dep. Variable:                     d1   R-squared:                       0.790
+Model:                            WLS   Adj. R-squared:                  0.768
+Method:                 Least Squares   F-statistic:                     35.80
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):           3.59e-07
+Time:                        20:31:35   Log-Likelihood:                -77.578
+No. Observations:                  22   AIC:                             161.2
+Df Residuals:                      19   BIC:                             164.4
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     88.7395      3.813     23.272      0.000      80.759      96.720
+pct_maya      -0.0682      0.060     -1.144      0.267      -0.193       0.057
+pct_rural     -0.5656      0.085     -6.633      0.000      -0.744      -0.387
+==============================================================================
+Omnibus:                        0.323   Durbin-Watson:                   1.668
+Prob(Omnibus):                  0.851   Jarque-Bera (JB):                0.025
+Skew:                           0.081   Prob(JB):                        0.987
+Kurtosis:                       2.963   Cond. No.                         161.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+=== WLS GUATEMALA (pesos INE 2018, errores robustos HC3) ===
+                            WLS Regression Results                            
+==============================================================================
+Dep. Variable:                     d1   R-squared:                       0.790
+Model:                            WLS   Adj. R-squared:                  0.768
+Method:                 Least Squares   F-statistic:                     4.112
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):             0.0328
+Time:                        20:31:35   Log-Likelihood:                -77.578
+No. Observations:                  22   AIC:                             161.2
+Df Residuals:                      19   BIC:                             164.4
+Df Model:                           2                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     88.7395     13.618      6.516      0.000      62.049     115.430
+pct_maya      -0.0682      0.074     -0.926      0.354      -0.212       0.076
+pct_rural     -0.5656      0.241     -2.347      0.019      -1.038      -0.093
+==============================================================================
+Omnibus:                        0.323   Durbin-Watson:                   1.668
+Prob(Omnibus):                  0.851   Jarque-Bera (JB):                0.025
+Skew:                           0.081   Prob(JB):                        0.987
+Kurtosis:                       2.963   Cond. No.                         161.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+=== WLS GUATEMALA (sensibilidad: pesos MSPAS, errores convencionales) ===
+                            WLS Regression Results                            
+==============================================================================
+Dep. Variable:                     d1   R-squared:                       0.793
+Model:                            WLS   Adj. R-squared:                  0.772
+Method:                 Least Squares   F-statistic:                     36.48
+Date:                Tue, 29 Dec 2026   Prob (F-statistic):           3.12e-07
+Time:                        20:31:35   Log-Likelihood:                -77.747
+No. Observations:                  22   AIC:                             161.5
+Df Residuals:                      19   BIC:                             164.8
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     88.8849      3.749     23.710      0.000      81.038      96.731
+pct_maya      -0.0657      0.060     -1.092      0.288      -0.192       0.060
+pct_rural     -0.5691      0.085     -6.711      0.000      -0.747      -0.392
+==============================================================================
+Omnibus:                        0.376   Durbin-Watson:                   1.679
+Prob(Omnibus):                  0.829   Jarque-Bera (JB):                0.031
+Skew:                           0.091   Prob(JB):                        0.985
+Kurtosis:                       2.994   Cond. No.                         156.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
