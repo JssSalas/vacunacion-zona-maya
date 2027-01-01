@@ -7,7 +7,7 @@ Versión auditada y corregida (original preservado en originales/analisis_origin
 - Calcula d100 de Guatemala sin redondeo intermedio y conserva r3, d100_con_r3 y pob_mspas para auditoría.
 - Reporta errores estándar robustos HC3, VIF y sensibilidad con pesos MSPAS en las regresiones WLS.
 - Corrige etiquetas de rango temporal en Figura 1 (México hasta oct-2022; Guatemala hasta dic-2023) y
-  Figura 2 (dic-2020 a feb-2024), y transparenta la fecha de corte de MSPAS en Figura 3.
+  Figura 2 (dic-2020 a feb-2024), y rotula en Figura 3 la fecha de actualización del tablero MSPAS (10-ago-2026).
 - Evita solapamientos y recortes de etiquetas en Figura 3.
 - Evita el arrastre silencioso de fechas en el resumen tabular de Our World in Data.
 """
@@ -319,7 +319,7 @@ for _, r in gt[gt.zona_maya | (gt.depto.isin(['Guatemala', 'Izabal']))].iterrows
 ax.set_xlim(-3, 110)
 ax.set_ylim(34, 92)
 ax.set_xlabel('% de población que se autoidentifica maya')
-ax.set_ylabel('% con primera dosis (MSPAS, corte 1-may-2023)')
+ax.set_ylabel('% con primera dosis (MSPAS, 10-ago-2026)')
 ax.set_title(f'B. Guatemala, 22 departamentos (ρ={res["gt_maya_d1"][0]:.2f}, p={res["gt_maya_d1"][1]:.3f})',
              loc='left', fontsize=9.8)
 ax.grid(alpha=0.3)
@@ -328,7 +328,7 @@ fig.suptitle('Figura 3. Proporción de población indígena y cobertura de vacun
              x=0.01, ha='left', fontsize=11)
 fig.text(0.01, 0.01,
          'Color: unidades de la zona maya. Tamaño: población. Fuentes: SSA (2021); INEGI (2020); '
-         'MSPAS, tablero COVID-19 (corte 1-may-2023); INE (2018).',
+         'MSPAS, tablero COVID-19 (actualizado al 10-ago-2026); INE (2018).',
          fontsize=7.2)
 fig.tight_layout(rect=(0, 0.04, 1, 0.94))
 fig.savefig('fig/fig3_gradiente.png', dpi=200)

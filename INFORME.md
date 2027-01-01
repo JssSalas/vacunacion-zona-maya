@@ -27,7 +27,7 @@
 
 | Hallazgo | Evidencia | Acción aplicada |
 | :--- | :--- | :--- |
-| **Fecha inconsistente en Guatemala (MSPAS)** | En `analisis_original.py`, línea 27 indica `corte 1-may-2023`, pero el eje Y de la Figura 3 (línea 91) dice `corte 10-ago-2026` y el pie dice `(2026)`. `mspas_municipal_raw.csv` no incluye columna de fecha. Al contrastar los valores manuales contra el CSV, la diferencia máx. es `0.39 pp` en `d1` y `0.62 pp` en `esq` (compatible con redondeo y diferencia poblacional). | **Confirmado por el usuario:** se unificó la etiqueta de la Figura 3B y el pie al **`corte 1-may-2023`** (corrigiendo `10-ago-2026`). |
+| **Fecha inconsistente en Guatemala (MSPAS)** | En `analisis_original.py`, línea 27 indica `corte 1-may-2023`, pero el eje Y de la Figura 3 (línea 91) dice `corte 10-ago-2026` y el pie dice `(2026)`. `mspas_municipal_raw.csv` no incluye columna de fecha. Al contrastar los valores manuales contra el CSV, la diferencia máx. es `0.39 pp` en `d1` y `0.62 pp` en `esq` (compatible con redondeo y diferencia poblacional). | **Corregido el 1-ene-2027:** la fecha correcta es **`10-ago-2026`**. El [tablero del MSPAS](https://tableros.mspas.gob.gt/covid/) indica “Actualizado en: 10/08/2026 23:59” y su serie por fecha de administración llega al `24-feb-2026`, con `123,364` dosis posteriores al `1-may-2023`. La suma de la serie coincide exactamente con la del CSV municipal (`20,491,866`). La versión anterior de este informe había unificado la etiqueta al `1-may-2023`. |
 | **Fin truncado/rezagado de series OWID** | `owid1.csv` y `owid2.csv` terminan el **`2022-10-07`** en México y el **`2023-12-29`** en Guatemala. El script original cortaba la Figura 1 en `2023-06-30` e imprimía el dato de México del `2022-10-07` (`75.6% / 63.6%`) como si fuera `2022-12-31` y `2023-04-30`. | Se extendió la Figura 1 hasta ene-2024 marcando el fin real de México (`7-oct-2022`), y la impresión tabular ahora muestra `dato_real` y marca `[dato rezagado]` si supera 14 días. |
 | **Comentario invertido en índice de concentración `ci()`** | Línea 58 decía `negativo = concentrado en menos indígenas`, pero al ordenar `ascending=False` (`r≈0` = más indígena, `r≈1` = menos indígena), un **`CI` positivo** (`+0.027` MX, `+0.079` GT) significa mayor cobertura en áreas *menos* indígenas. | Se corrigió el comentario en `analisis.py` (la fórmula y los signos numéricos ya seguían la convención estándar de equidad). |
 | **Advertencias y portabilidad** | Faltaba crear `data/` y `fig/` y se usaba `.sum(1)` (obsoleto en pandas 3/4). | Se añadieron `os.makedirs(..., exist_ok=True)` y `.sum(axis=1)`. |
@@ -80,6 +80,23 @@
 
 En ambos países, una vez ajustada la ruralidad (y especialmente con errores robustos `HC3`), **el porcentaje rural concentra la asociación estadísticamente más fuerte con la menor cobertura**, aunque en México el gradiente por lengua indígena mantiene magnitud relevante (`-0.40 pp` por cada `1 pp` de HLI) impulsado en buena medida por Chiapas (`61%` de cobertura, `1.78%` de dosis nacionales frente a `4.40%` de población) y Oaxaca (`70%`).
 
+### 3.3 Análisis de sensibilidad
+
+Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` y `data/sensibilidad_brechas.csv`). `ρ` y `β` son la correlación de Spearman y el coeficiente WLS del porcentaje rural.
+
+| Escenario | n | Zona maya vs. resto (1.ª dosis) | Diferencia (pp) | Razón | CI | `ρ` rural (`p`) | `β` rural (`p` HC3) |
+| :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| México, todas las entidades | 32 | `78.0%` vs. `86.7%` | `-8.7` | `0.90` | `+0.027` | `-0.37` (`0.036`) | `-0.27` (`0.060`) |
+| Sin Ciudad de México | 31 | `78.0%` vs. `85.5%` | `-7.5` | `0.91` | `+0.025` | `-0.31` (`0.091`) | `-0.18` (`0.212`) |
+| Sin Ciudad de México ni Estado de México | 30 | `78.0%` vs. `84.3%` | `-6.2` | `0.93` | `+0.027` | `-0.31` (`0.100`) | `-0.14` (`0.374`) |
+| Sin Chiapas | 31 | `90.6%` vs. `86.7%` | `+3.9` | `1.05` | `+0.016` | `-0.31` (`0.091`) | `-0.26` (`0.075`) |
+| Guatemala, todos los departamentos | 22 | `50.8%` vs. `65.7%` | `-14.9` | `0.77` | `+0.079` | `-0.53` (`0.011`) | `-0.57` (`0.030`) |
+| Sin el departamento de Guatemala | 21 | `50.8%` vs. `55.0%` | `-4.2` | `0.92` | `+0.036` | `-0.46` (`0.036`) | `-0.35` (`0.051`) |
+
+- **Guatemala:** la brecha baja de `14.9` a `4.2` puntos sin la capital. El rezago se concentra en los cuatro departamentos con más de 85% de población maya (`42.7%`); los otros cuatro de la zona maya (`59.2%`) superan al resto sin la capital (`55.0%`).
+- **México:** la brecha depende de Chiapas; sin esa entidad se invierte. La asociación con la ruralidad se debilita al excluir la Ciudad de México.
+- **Valores `p` HC3:** aquí usan la distribución `t`, más conservadora con muestras pequeñas; los de la sección 3.2 usan la normal. Por eso difieren (`0.060` frente a `0.050` en México; `0.030` frente a `0.019` en Guatemala).
+
 ---
 
 ## 4. Figuras verificadas y corregidas
@@ -99,7 +116,7 @@ En ambos países, una vez ajustada la ruralidad (y especialmente con errores rob
 ## 5. Estado para publicación en Google Drive, Colab y GitHub
 
 Ya están listos localmente en `/home/antigravity/vacunacion-zona-maya/`:
-- Scripts auditados: `analisis.py`, `analisis_municipal.py` (y respaldos intactos en `originales/`).
+- Scripts auditados: `analisis.py`, `analisis_municipal.py`, `analisis_sensibilidad.py` (y respaldos intactos en `originales/`).
 - Notebooks listos para Google Colab: `notebooks/analisis_subnacional_mx_gt.ipynb` y `notebooks/analisis_municipal_qroo_chiapas.ipynb`.
 - Datos, salidas de referencia, figuras originales y corregidas, `resultados.txt`, `resultados_municipal.txt`, `requirements.txt` y `README.md`.
 

@@ -1,0 +1,174 @@
+=== México | Todas las entidades (n = 32) ===
+  maya             78.0465
+  resto            86.7096
+  dif              -8.6631
+  razon             0.9001
+  d100_maya       139.4372
+  d100_resto      170.1264
+  razon_d100        0.8196
+  indice_conc       0.0268
+  rho_ind          -0.2862
+  p_ind             0.1123
+  rho_rural        -0.3717
+  p_rural           0.0362
+  rho_ind_rural     0.5323
+  p_ind_rural       0.0017
+  b_ind            -0.3981
+  li_ind           -0.8008
+  ls_ind            0.0045
+  pw_ind            0.0524
+  b_rur            -0.2690
+  li_rur           -0.4954
+  ls_rur           -0.0427
+  pw_rur            0.0215
+  phc3_ind          0.1123
+  phc3_rur          0.0599
+  r2                0.5372
+
+=== México | Sin Ciudad de México (n = 31) ===
+  maya             78.0465
+  resto            85.5298
+  dif              -7.4833
+  razon             0.9125
+  d100_maya       139.4372
+  d100_resto      165.3074
+  razon_d100        0.8435
+  indice_conc       0.0247
+  rho_ind          -0.2700
+  p_ind             0.1418
+  rho_rural        -0.3087
+  p_rural           0.0911
+  rho_ind_rural     0.5335
+  p_ind_rural       0.0020
+  b_ind            -0.4648
+  li_ind           -0.8573
+  ls_ind           -0.0724
+  pw_ind            0.0219
+  b_rur            -0.1788
+  li_rur           -0.4163
+  ls_rur            0.0586
+  pw_rur            0.1340
+  phc3_ind          0.0900
+  phc3_rur          0.2116
+  r2                0.4922
+
+=== México | Sin Ciudad de México ni Estado de México (n = 30) ===
+  maya             78.0465
+  resto            84.2625
+  dif              -6.2160
+  razon             0.9262
+  d100_maya       139.4372
+  d100_resto      159.3441
+  razon_d100        0.8751
+  indice_conc       0.0270
+  rho_ind          -0.2896
+  p_ind             0.1206
+  rho_rural        -0.3063
+  p_rural           0.0997
+  rho_ind_rural     0.5319
+  p_ind_rural       0.0025
+  b_ind            -0.4745
+  li_ind           -0.8613
+  ls_ind           -0.0877
+  pw_ind            0.0181
+  b_rur            -0.1378
+  li_rur           -0.3793
+  ls_rur            0.1038
+  pw_rur            0.2521
+  phc3_ind          0.1064
+  phc3_rur          0.3736
+  r2                0.4569
+
+=== México | Sin Chiapas (n = 31) ===
+  maya             90.6303
+  resto            86.7096
+  dif               3.9208
+  razon             1.0452
+  d100_maya       192.9765
+  d100_resto      170.1264
+  razon_d100        1.1343
+  indice_conc       0.0155
+  rho_ind          -0.2150
+  p_ind             0.2454
+  rho_rural        -0.3087
+  p_rural           0.0911
+  rho_ind_rural     0.4859
+  p_ind_rural       0.0056
+  b_ind            -0.2250
+  li_ind           -0.6500
+  ls_ind            0.1999
+  pw_ind            0.2873
+  b_rur            -0.2595
+  li_rur           -0.4760
+  ls_rur           -0.0430
+  pw_rur            0.0205
+  phc3_ind          0.2721
+  phc3_rur          0.0755
+  r2                0.3775
+
+=== Guatemala | Todos los departamentos (n = 22) ===
+  maya             50.7970
+  resto            65.6762
+  dif             -14.8793
+  razon             0.7734
+  d100_maya       111.2329
+  d100_resto      152.8925
+  razon_d100        0.7275
+  indice_conc       0.0789
+  rho_ind          -0.3179
+  p_ind             0.1494
+  rho_rural        -0.5302
+  p_rural           0.0111
+  rho_ind_rural     0.2196
+  p_ind_rural       0.3260
+  b_ind            -0.0682
+  li_ind           -0.1929
+  ls_ind            0.0566
+  pw_ind            0.2668
+  b_rur            -0.5657
+  li_rur           -0.7442
+  ls_rur           -0.3872
+  pw_rur            0.0000
+  phc3_ind          0.3658
+  phc3_rur          0.0300
+  r2                0.7903
+
+=== Guatemala | Sin el departamento de Guatemala (n = 21) ===
+  maya             50.7970
+  resto            54.9951
+  dif              -4.1982
+  razon             0.9237
+  d100_maya       111.2329
+  d100_resto      123.0232
+  razon_d100        0.9042
+  indice_conc       0.0361
+  rho_ind          -0.2922
+  p_ind             0.1987
+  rho_rural        -0.4597
+  p_rural           0.0360
+  rho_ind_rural     0.1662
+  p_ind_rural       0.4714
+  b_ind            -0.0638
+  li_ind           -0.1764
+  ls_ind            0.0488
+  pw_ind            0.2492
+  b_rur            -0.3462
+  li_rur           -0.5999
+  ls_rur           -0.0925
+  pw_rur            0.0103
+  phc3_ind          0.3640
+  phc3_rur          0.0514
+  r2                0.4151
+
+=== Guatemala: detalle sin el departamento de Guatemala ===
+  Esquema completo, con capital: zona maya 38.7% | resto 53.4%
+  Esquema completo, sin capital: zona maya 38.7% | resto 43.4%
+  Primera dosis: >85% maya 42.7% | otros cuatro de la zona maya 59.2% | resto 55.0%
+
+=== Serie nacional MSPAS por fecha de administración ===
+  Primera fecha: 2021-01-07 | última: 2026-02-24 | dosis: 20,491,866 | población: 14,853,007
+  Suma de la base municipal: 20,491,866 dosis | primeras dosis: 8,957,520 (serie: 8,957,520)
+  Hasta 2021-12-10: 1.ª dosis 6,303,732 (42.4% de la población) | 2.ª dosis 4,397,009 (29.6%) | dosis totales 10,733,822 (52.38% del acumulado)
+  Hasta 2022-11-30: 1.ª dosis 8,864,874 (59.7% de la población) | 2.ª dosis 7,036,948 (47.4%) | dosis totales 19,982,005 (97.51% del acumulado)
+  Hasta 2023-05-01: 1.ª dosis 8,935,905 (60.2% de la población) | 2.ª dosis 7,128,655 (48.0%) | dosis totales 20,368,502 (99.40% del acumulado)
+  Posteriores al 2023-05-01: 123,364 dosis, de ellas 21,615 primeras dosis

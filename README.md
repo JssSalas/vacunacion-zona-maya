@@ -8,6 +8,7 @@ Análisis reproducible de la cobertura de vacunación contra COVID-19 en México
 .
 ├── analisis.py                       # Script principal (versión auditada y corregida)
 ├── analisis_municipal.py             # Script municipal Q. Roo y Chiapas (versión auditada)
+├── analisis_sensibilidad.py          # Sensibilidad: sin capitales, sin Chiapas, HC3 y serie MSPAS por fecha
 ├── originales/                       # Copias intactas de los scripts originales subidos
 │   ├── analisis_original.py
 │   └── analisis_municipal_original.py
@@ -20,6 +21,7 @@ Análisis reproducible de la cobertura de vacunación contra COVID-19 en México
 ├── fig_original/                     # Figuras producidas por los scripts originales
 ├── resultados.txt                    # Resumen estadístico completo (México y Guatemala)
 ├── resultados_municipal.txt          # Resumen estadístico municipal (Q. Roo y Chiapas)
+├── resultados_sensibilidad.txt       # Resultados del análisis de sensibilidad
 └── requirements.txt                  # Dependencias Python
 ```
 
@@ -31,7 +33,34 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python analisis.py
 python analisis_municipal.py
+python analisis_sensibilidad.py   # requiere las tablas que genera analisis.py
 ```
+
+## Fechas de los datos
+
+| Fuente | Fecha |
+| :--- | :--- |
+| México, adultos con al menos 1 dosis (SSA) | 10-dic-2021 |
+| México, dosis por entidad (SSA) | acumulado a abr-2023; la serie llega a feb-2024 |
+| Guatemala, cobertura por municipio ([tablero MSPAS](https://tableros.mspas.gob.gt/covid/)) | tablero actualizado al **10-ago-2026**, descargado el 19-dic-2026; última dosis registrada: 24-feb-2026 |
+| Quintana Roo, dosis por municipio (SESA) | 19-oct-2022 |
+
+`data/mspas_dosis_por_fecha_nacional.csv` contiene las dosis nacionales de Guatemala por fecha de administración (`fecha`, `dosis`, `n`), tomadas del mismo tablero. Su suma (20,491,866 dosis) coincide exactamente con la de `data/mspas_municipal_raw.csv`.
+
+## Análisis de sensibilidad
+
+Brecha de primera dosis entre la zona maya y el resto del país, ponderada por población:
+
+| Escenario | Zona maya | Resto | Diferencia (pp) | Razón |
+| :--- | ---: | ---: | ---: | ---: |
+| México, todas las entidades | 78.0% | 86.7% | -8.7 | 0.90 |
+| México sin Ciudad de México | 78.0% | 85.5% | -7.5 | 0.91 |
+| México sin Ciudad de México ni Estado de México | 78.0% | 84.3% | -6.2 | 0.93 |
+| México sin Chiapas | 90.6% | 86.7% | +3.9 | 1.05 |
+| Guatemala, todos los departamentos | 50.8% | 65.7% | -14.9 | 0.77 |
+| Guatemala sin el departamento de Guatemala | 50.8% | 55.0% | -4.2 | 0.92 |
+
+La brecha de Guatemala depende en gran medida de la ventaja de la capital, y la de México, de Chiapas. Los detalles están en `resultados_sensibilidad.txt` y en la sección 3.3 de `INFORME.md`.
 
 ## Ejecución en Google Colab
 
@@ -45,6 +74,7 @@ Los notebooks en `notebooks/` detectan automáticamente si se ejecutan en Google
 - Se verificó coincidencia **exacta byte a byte** de los tres CSV de salida (`mexico_entidades.csv`, `qroo_municipal_dosis.csv`, `chiapas_puntos_oficiales.csv`) al reproducir los scripts originales.
 - Se corrigió el comentario invertido del índice de concentración `ci()` en `analisis.py` (un valor positivo indica concentración en áreas *menos* indígenas).
 - Se eliminó el redondeo intermedio en `d100` de Guatemala y se añadió `r3`, `d100_con_r3`, `pob_mspas`, errores estándar robustos `HC3`, `VIF` y sensibilidad con pesos MSPAS.
-- Se transparentó el fin real de las series de Our World in Data (`México: 7-oct-2022`, `Guatemala: 29-dic-2023`) y se unificó la fecha de corte de Guatemala (MSPAS) al **1-may-2023** (corrigiendo la etiqueta previa `10-ago-2026` en la Figura 3).
+- Se transparentó el fin real de las series de Our World in Data (`México: 7-oct-2022`, `Guatemala: 29-dic-2023`).
+- **Corrección del 1-ene-2027:** los datos de Guatemala (MSPAS) corresponden al tablero actualizado al **10-ago-2026**. La versión anterior de este repositorio los fechaba por error al 1-may-2023. Los valores no cambiaron, solo las etiquetas. Las copias de `originales/` y `fig_original/` se conservan sin modificar, con sus rótulos previos.
 - Se añadieron `os.makedirs(..., exist_ok=True)` y `sum(axis=1)` (compatibilidad con pandas 3/4).
 - Se corrigieron solapamientos y recortes de etiquetas en las Figuras 3 y 4, y el tamaño del marcador de leyenda en la Figura 4B.
