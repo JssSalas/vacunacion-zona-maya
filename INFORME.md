@@ -119,8 +119,8 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 - Repositorio público con los scripts auditados, los originales, los datos, las figuras y los resultados.
 - Notebooks con enlace directo **Open in Colab** en el `README.md`.
 - Fecha de los datos de Guatemala corregida a `10-ago-2026` y análisis de sensibilidad incorporado.
+- Licencias definidas: MIT para el código y CC BY 4.0 para el informe, las figuras y las tablas propias.
 
 **Pendiente:**
 - Adjuntar los archivos fuente de los datos transcritos en el código (sección 2.2, punto 1): cobertura de México al 10-dic-2021, dosis municipales de Quintana Roo y puntos oficiales de Chiapas.
 - Completar el análisis municipal de México. Hoy solo cubre Quintana Roo y puntos aislados de Chiapas; no se localizaron cifras municipales oficiales de Yucatán ni de Campeche.
-- Elegir una licencia de uso para el código y los datos derivados.

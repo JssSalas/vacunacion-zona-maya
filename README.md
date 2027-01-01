@@ -22,7 +22,9 @@ Análisis reproducible de la cobertura de vacunación contra COVID-19 en México
 ├── resultados.txt                    # Resumen estadístico completo (México y Guatemala)
 ├── resultados_municipal.txt          # Resumen estadístico municipal (Q. Roo y Chiapas)
 ├── resultados_sensibilidad.txt       # Resultados del análisis de sensibilidad
-└── requirements.txt                  # Dependencias Python
+├── requirements.txt                  # Dependencias Python
+├── LICENSE                           # Licencia MIT (código)
+└── LICENSE-CC-BY-4.0.txt             # Licencia CC BY 4.0 (informe, figuras y tablas propias)
 ```
 
 ## Ejecución local
@@ -69,6 +71,10 @@ Los notebooks en `notebooks/` detectan automáticamente si se ejecutan en Google
 - **Análisis subnacional (México y Guatemala):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JssSalas/vacunacion-zona-maya/blob/main/notebooks/analisis_subnacional_mx_gt.ipynb)
 - **Análisis municipal (Quintana Roo y Chiapas):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JssSalas/vacunacion-zona-maya/blob/main/notebooks/analisis_municipal_qroo_chiapas.ipynb)
 
+## Segunda revisión del código
+
+Los scripts principales (`analisis.py` y `analisis_municipal.py`) incorporan correcciones de una segunda revisión independiente del código, hecha con una herramienta de IA. Los análisis del artículo se hicieron con los scripts del material suplementario. Las versiones anteriores a esa revisión están en `originales/`.
+
 ## Principales correcciones de auditoría
 
 - Se verificó coincidencia **exacta byte a byte** de los tres CSV de salida (`mexico_entidades.csv`, `qroo_municipal_dosis.csv`, `chiapas_puntos_oficiales.csv`) al reproducir los scripts originales.
@@ -79,3 +85,9 @@ Los notebooks en `notebooks/` detectan automáticamente si se ejecutan en Google
 - **Revisión de redacción del 1-ene-2027:** se sustituyeron en este archivo y en `INFORME.md` las frases que podían leerse como causales y se actualizaron los pendientes. Los datos, el código y los resultados no cambiaron.
 - Se añadieron `os.makedirs(..., exist_ok=True)` y `sum(axis=1)` (compatibilidad con pandas 3/4).
 - Se corrigieron solapamientos y recortes de etiquetas en las Figuras 3 y 4, y el tamaño del marcador de leyenda en la Figura 4B.
+
+## Licencias
+
+- **Código** (scripts `.py` y código de los notebooks): [MIT](LICENSE).
+- **Informe, figuras y tablas de elaboración propia** (`INFORME.md`, `README.md`, `fig/`, `fig_original/` y tablas de resultados): [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE-CC-BY-4.0.txt).
+- **Datos oficiales y de terceros** (INEGI, INE, Secretaría de Salud, MSPAS, SESA, IMSS, Our World in Data y otros): conservan las condiciones de uso de sus fuentes y no quedan cubiertos por estas licencias.
