@@ -1,0 +1,35 @@
+Tabasco: 2,123,466 dosis (informe estatal, 13-ene a 30-sep-2021) vs serie federal ene-sep 2021 2,020,081 (+5.1%)
+Estatal: 88.4 dosis/100 hab.; al menos 1 dosis 86.1% y esquema completo 50.0% respecto a 18+; HLI 4.0%
+Estatal: esquemas completos acumulados a 30-sep-2023, 82.0 por 100 hab.
+Agrupación descriptiva (umbral de 10% HLI elegido para este análisis; ningún municipio llega a 30%):
+  HLI < 10% (14 municipios): 90.4 dosis/100; al menos 1 dosis 87.5% y completo 51.3% respecto a 18+; completos acum. 2023 84.2/100
+  HLI >= 10% (Centla, Nacajuca, Tacotalpa): 74.4 dosis/100; al menos 1 dosis 76.7% y completo 41.1% respecto a 18+; completos acum. 2023 66.6/100
+Spearman, 17 municipios:
+  dosis/100 hab. (sep-2021): % HLI rho=-0.29 (p=0.264); % rural rho=-0.30 (p=0.248)
+  al menos 1 dosis, % 18+ (sep-2021): % HLI rho=-0.04 (p=0.866); % rural rho=-0.15 (p=0.560)
+  esquema completo, % 18+ (sep-2021): % HLI rho=-0.25 (p=0.338); % rural rho=-0.20 (p=0.445)
+  esquemas completos acum./100 hab. (sep-2023): % HLI rho=-0.40 (p=0.115); % rural rho=0.16 (p=0.548)
+Spearman, sin Centro (capital):
+  dosis/100 hab. (sep-2021): % HLI rho=-0.34 (p=0.204); % rural rho=-0.18 (p=0.513)
+  al menos 1 dosis, % 18+ (sep-2021): % HLI rho=-0.08 (p=0.778); % rural rho=0.00 (p=1.000)
+  esquema completo, % 18+ (sep-2021): % HLI rho=-0.22 (p=0.412); % rural rho=-0.22 (p=0.418)
+  esquemas completos acum./100 hab. (sep-2023): % HLI rho=-0.33 (p=0.213); % rural rho=0.03 (p=0.922)
+Por municipio (% HLI, % rural, dosis/100, al menos 1 dosis % 18+, completo % 18+, completos acum. 2023/100):
+  Tacotalpa: 22.4, 77.4, 66.0, 77.8, 36.9, 79.7
+  Nacajuca: 13.5, 32.1, 81.9, 74.4, 48.4, 58.9
+  Centla: 11.8, 57.9, 67.8, 79.7, 32.2, 71.5
+  Macuspana: 7.6, 57.4, 88.8, 84.0, 52.5, 90.4
+  Tenosique: 5.8, 43.9, 82.0, 87.3, 45.7, 82.2
+  Centro: 4.4, 17.3, 100.5, 95.8, 49.9, 72.8
+  Jonuta: 3.5, 76.0, 96.3, 93.7, 83.2, 125.9
+  Balancán: 1.8, 66.5, 84.1, 86.4, 45.2, 89.3
+  Emiliano Zapata: 0.8, 18.9, 105.9, 91.5, 67.0, 106.1
+  Jalpa de Méndez: 0.6, 47.8, 93.6, 86.4, 59.3, 96.7
+  Teapa: 0.6, 43.4, 66.5, 68.9, 31.1, 74.7
+  Cárdenas: 0.4, 37.9, 86.6, 82.4, 54.5, 88.5
+  Cunduacán: 0.3, 62.8, 85.2, 78.6, 54.3, 100.1
+  Jalapa: 0.3, 86.8, 84.8, 83.4, 39.9, 80.2
+  Huimanguillo: 0.3, 55.6, 55.7, 71.2, 31.9, 73.0
+  Comalcalco: 0.2, 53.0, 89.8, 80.8, 57.1, 90.6
+  Paraíso: 0.2, 44.8, 124.5, 111.6, 72.9, 102.4
+Cobertura del análisis municipal: 30 de 270 municipios con cifra propia (2 entidades sin ninguna)

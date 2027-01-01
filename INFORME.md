@@ -97,6 +97,35 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 - **México:** la brecha se invierte al excluir Chiapas. La asociación con la ruralidad se debilita al excluir la Ciudad de México.
 - **Valores `p` HC3:** aquí usan la distribución `t`, más conservadora con muestras pequeñas; los de la sección 3.2 usan la normal. Por eso difieren (`0.060` frente a `0.050` en México; `0.030` frente a `0.019` en Guatemala).
 
+### 3.4 Análisis municipal de Tabasco
+
+Generado con `analisis_municipal_tabasco.py` (salidas: `resultados_municipal_tabasco.txt`, `data/tabasco_municipal_resultados.csv` y `data/disponibilidad_municipal.csv`). Fuentes: anexos COVID-19 del [3.er](https://informe.tabasco.gob.mx/pdf/informe_gobierno/covid_2021.pdf), [4.º](https://informe.tabasco.gob.mx/pdf/informe_gobierno/covid_2022.pdf) y [5.º](https://informe.tabasco.gob.mx/pdf/informe_gobierno/covid_2023.pdf) informes de gobierno de Tabasco.
+
+| Grupo | Dosis por 100 hab. (sep-2021) | 1.ª dosis + única por 100 de 18+ (sep-2021) | Esquema completo por 100 de 18+ (sep-2021) | Esquemas acumulados por 100 hab. (sep-2023) |
+| :--- | ---: | ---: | ---: | ---: |
+| HLI de 10% o más (Centla, Nacajuca, Tacotalpa) | `74.4` | `76.7` | `41.1` | `66.6` |
+| HLI menor de 10% (14 municipios) | `90.4` | `87.5` | `51.3` | `84.2` |
+| Estado | `88.4` | `86.1` | `50.0` | `82.0` |
+
+Correlaciones de Spearman (n = 17):
+
+| Indicador | `ρ` % HLI (`p`) | `ρ` % rural (`p`) |
+| :--- | :--- | :--- |
+| Dosis por 100 hab. | `-0.29` (`0.264`) | `-0.30` (`0.248`) |
+| 1.ª dosis + única por 100 de 18+ | `-0.04` (`0.866`) | `-0.15` (`0.560`) |
+| Esquema completo por 100 de 18+ | `-0.25` (`0.338`) | `-0.20` (`0.445`) |
+| Esquemas acumulados por 100 hab. (2023) | `-0.40` (`0.115`) | `0.16` (`0.548`) |
+
+- Los tres municipios con más hablantes de lengua indígena quedaron por debajo del conjunto de los demás en los cuatro indicadores, pero ninguna correlación fue estadísticamente distinguible de cero. El resultado se mantiene al excluir Centro, el municipio de la capital.
+- El umbral de 10% se eligió para este análisis porque ningún municipio de Tabasco alcanza el 30% usado en Quintana Roo.
+- Las dosis se registran por lugar de aplicación: Paraíso llega a `111.6` por cada 100 personas de 18 años y más.
+- El total estatal de 2021 (`2,123,466`) supera en `5.1%` a la serie federal de enero a septiembre (`2,020,081`).
+- El informe de 2021 rotula una fila como "Jalpa de Macuspana"; se interpretó como Jalpa de Méndez, el único municipio que falta en el cuadro.
+- Los esquemas completos de 2022 (`975,946`) no coinciden con la suma de segundas dosis y dosis únicas del mismo informe (`916,648`), por lo que el acumulado a 2023 es orientativo.
+- Las cifras de Tabasco y de Quintana Roo tienen fechas y definiciones distintas y no son comparables entre sí.
+
+**Disponibilidad:** hay cifra propia para `30` de `270` municipios: Quintana Roo `11/11`, Tabasco `17/17`, Chiapas `2/124` (más un dato agregado del Distrito de Salud II), Yucatán `0/106` y Campeche `0/12`.
+
 ---
 
 ## 4. Figuras verificadas y corregidas
@@ -109,6 +138,8 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 ![Figura 3. Proporción de población indígena y cobertura por unidad subnacional](fig/fig3_gradiente.png)
 <!-- slide -->
 ![Figura 4. Análisis municipal de Quintana Roo y puntos oficiales de Chiapas](fig/fig4_municipal.png)
+<!-- slide -->
+![Figura 5. Análisis municipal de Tabasco](fig/fig5_tabasco.png)
 ````
 
 ---
@@ -120,7 +151,8 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 - Notebooks con enlace directo **Open in Colab** en el `README.md`.
 - Fecha de los datos de Guatemala corregida a `10-ago-2026` y análisis de sensibilidad incorporado.
 - Licencias definidas: MIT para el código y CC BY 4.0 para el informe, las figuras y las tablas propias.
+- Análisis municipal de Tabasco (17 municipios) y tabla de disponibilidad por entidad.
 
 **Pendiente:**
 - Adjuntar los archivos fuente de los datos transcritos en el código (sección 2.2, punto 1): cobertura de México al 10-dic-2021, dosis municipales de Quintana Roo y puntos oficiales de Chiapas.
-- Completar el análisis municipal de México. Hoy solo cubre Quintana Roo y puntos aislados de Chiapas; no se localizaron cifras municipales oficiales de Yucatán ni de Campeche.
+- Completar el análisis municipal de México con Yucatán, Campeche y los 122 municipios de Chiapas sin cifra propia. Se consultaron los informes de gobierno de Yucatán (2021 y 2022) y de Campeche (2021, 2022 y 2023) y solo publican totales estatales de COVID-19. Depende de la respuesta a la solicitud de información enviada a la Secretaría de Salud federal.
