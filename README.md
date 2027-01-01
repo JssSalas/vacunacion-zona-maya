@@ -60,7 +60,7 @@ Brecha de primera dosis entre la zona maya y el resto del país, ponderada por p
 | Guatemala, todos los departamentos | 50.8% | 65.7% | -14.9 | 0.77 |
 | Guatemala sin el departamento de Guatemala | 50.8% | 55.0% | -4.2 | 0.92 |
 
-La brecha de Guatemala depende en gran medida de la ventaja de la capital, y la de México, de Chiapas. Los detalles están en `resultados_sensibilidad.txt` y en la sección 3.3 de `INFORME.md`.
+La brecha de Guatemala se redujo de 14.9 a 4.2 puntos al excluir el departamento de la capital, y la de México se invirtió al excluir Chiapas. Son resultados descriptivos: el diseño ecológico no permite atribuir causas. Los detalles están en `resultados_sensibilidad.txt` y en la sección 3.3 de `INFORME.md`.
 
 ## Ejecución en Google Colab
 
@@ -76,5 +76,6 @@ Los notebooks en `notebooks/` detectan automáticamente si se ejecutan en Google
 - Se eliminó el redondeo intermedio en `d100` de Guatemala y se añadió `r3`, `d100_con_r3`, `pob_mspas`, errores estándar robustos `HC3`, `VIF` y sensibilidad con pesos MSPAS.
 - Se transparentó el fin real de las series de Our World in Data (`México: 7-oct-2022`, `Guatemala: 29-dic-2023`).
 - **Corrección del 1-ene-2027:** los datos de Guatemala (MSPAS) corresponden al tablero actualizado al **10-ago-2026**. La versión anterior de este repositorio los fechaba por error al 1-may-2023. Los valores no cambiaron, solo las etiquetas. Las copias de `originales/` y `fig_original/` se conservan sin modificar, con sus rótulos previos.
+- **Revisión de redacción del 1-ene-2027:** se sustituyeron en este archivo y en `INFORME.md` las frases que podían leerse como causales y se actualizaron los pendientes. Los datos, el código y los resultados no cambiaron.
 - Se añadieron `os.makedirs(..., exist_ok=True)` y `sum(axis=1)` (compatibilidad con pandas 3/4).
 - Se corrigieron solapamientos y recortes de etiquetas en las Figuras 3 y 4, y el tamaño del marcador de leyenda en la Figura 4B.

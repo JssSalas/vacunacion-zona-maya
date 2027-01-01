@@ -43,13 +43,13 @@
 3. **Columna `r3` omitida y redondeo previo en `d100` de Guatemala:**
    - `mspas_municipal_raw.csv` incluye `15,699` dosis `r3`. Diferencia máx. por redondeo intermedio: `0.14 pp`; al incluir `r3`: `0.51 pp` (Petén). Se conservó `d100` sin redondeo intermedio y se agregó `d100_con_r3`.
 4. **Anomalías esperables por registro administrativo en MSPAS:**
-   - **11 municipios** presentan `d1 > poblacion` (destaca Ciudad de Guatemala: `1,569,345` dosis vs. `1,089,167` hab., típico de vacunación por lugar de aplicación y no de residencia).
-   - **2 municipios** presentan `esq > d1` (Sololá: `989` vs. `936`; Petén: `22,831` vs. `20,193`, probable efecto de vacunas monodosis).
+   - **11 municipios** presentan `d1 > poblacion` (destaca Ciudad de Guatemala: `1,569,345` dosis vs. `1,089,167` hab., compatible con un registro por lugar de aplicación y no de residencia).
+   - **2 municipios** presentan `esq > d1` (Sololá: `989` vs. `936`; Petén: `22,831` vs. `20,193`, posiblemente relacionado con vacunas monodosis).
 5. **Salto de abril de 2022 en Campeche (`mxvac.xlsx`):**
    - Campeche registró **`309,218` dosis** en abril de 2022 (`309,146` de `AstraZeneca Adulto`), frente a `27,641` en marzo y `12,456` en mayo — fue la 3.ª entidad con más dosis aplicadas del país ese mes (posible carga atrasada o campaña concentrada). Se anotó en la Figura 2.
 6. **Comparación federal y estructura etaria en Quintana Roo:**
    - El acumulado SESA al 19-oct-2022 (`3,549,858` dosis) es **`+4.75%`** mayor que el corte federal equivalente (`<= oct-2022`, `3,389,027`) y `+4.48%` mayor que el total federal acumulado hasta feb-2024 (`3,397,556`).
-   - La zona maya tiene menor dosis/100 hab. (`189.5` vs. `191.2`, `ρ=-0.28, p=0.40`), pero **mayor dosis por adulto `18+`** (`2.99` vs. `2.73`, `ρ=+0.30, p=0.37`), lo cual se explica por una estructura etaria más joven (`63.4%` de población `18+` vs. `70.2%` en el resto).
+   - La zona maya tiene menor dosis/100 hab. (`189.5` vs. `191.2`, `ρ=-0.28, p=0.40`), pero **mayor dosis por adulto `18+`** (`2.99` vs. `2.73`, `ρ=+0.30, p=0.37`), lo cual es coherente con una estructura etaria más joven (`63.4%` de población `18+` vs. `70.2%` en el resto).
 
 ---
 
@@ -78,7 +78,7 @@
   - `pct_maya`: **`-0.068`** (SE conv. `0.060`, `p = 0.267` | SE `HC3` `0.074`, `p = 0.354`)
   - `pct_rural`: **`-0.566`** (SE conv. `0.085`, `p < 0.001` | SE `HC3` `0.241`, `p = 0.019`)
 
-En ambos países, una vez ajustada la ruralidad (y especialmente con errores robustos `HC3`), **el porcentaje rural concentra la asociación estadísticamente más fuerte con la menor cobertura**, aunque en México el gradiente por lengua indígena mantiene magnitud relevante (`-0.40 pp` por cada `1 pp` de HLI) impulsado en buena medida por Chiapas (`61%` de cobertura, `1.78%` de dosis nacionales frente a `4.40%` de población) y Oaxaca (`70%`).
+Al incluir ambos predictores, el porcentaje rural tuvo la asociación estadísticamente más fuerte con una menor cobertura en los dos países. En México, el coeficiente de lengua indígena fue de mayor magnitud pero menos preciso (`-0.40 pp` por cada `1 pp` de HLI) y bajó a `-0.23` al excluir Chiapas (`61%` de cobertura; `1.78%` de las dosis nacionales frente a `4.40%` de la población). Los modelos no incluyen pobreza, escolaridad ni oferta de servicios, y el diseño ecológico no permite atribuir causas.
 
 ### 3.3 Análisis de sensibilidad
 
@@ -94,7 +94,7 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 | Sin el departamento de Guatemala | 21 | `50.8%` vs. `55.0%` | `-4.2` | `0.92` | `+0.036` | `-0.46` (`0.036`) | `-0.35` (`0.051`) |
 
 - **Guatemala:** la brecha baja de `14.9` a `4.2` puntos sin la capital. El rezago se concentra en los cuatro departamentos con más de 85% de población maya (`42.7%`); los otros cuatro de la zona maya (`59.2%`) superan al resto sin la capital (`55.0%`).
-- **México:** la brecha depende de Chiapas; sin esa entidad se invierte. La asociación con la ruralidad se debilita al excluir la Ciudad de México.
+- **México:** la brecha se invierte al excluir Chiapas. La asociación con la ruralidad se debilita al excluir la Ciudad de México.
 - **Valores `p` HC3:** aquí usan la distribución `t`, más conservadora con muestras pequeñas; los de la sección 3.2 usan la normal. Por eso difieren (`0.060` frente a `0.050` en México; `0.030` frente a `0.019` en Guatemala).
 
 ---
@@ -113,11 +113,14 @@ Generado con `analisis_sensibilidad.py` (salidas: `resultados_sensibilidad.txt` 
 
 ---
 
-## 5. Estado para publicación en Google Drive, Colab y GitHub
+## 5. Estado de publicación y pendientes
 
-Ya están listos localmente en `/home/antigravity/vacunacion-zona-maya/`:
-- Scripts auditados: `analisis.py`, `analisis_municipal.py`, `analisis_sensibilidad.py` (y respaldos intactos en `originales/`).
-- Notebooks listos para Google Colab: `notebooks/analisis_subnacional_mx_gt.ipynb` y `notebooks/analisis_municipal_qroo_chiapas.ipynb`.
-- Datos, salidas de referencia, figuras originales y corregidas, `resultados.txt`, `resultados_municipal.txt`, `requirements.txt` y `README.md`.
+**Completado (1-ene-2027):**
+- Repositorio público con los scripts auditados, los originales, los datos, las figuras y los resultados.
+- Notebooks con enlace directo **Open in Colab** en el `README.md`.
+- Fecha de los datos de Guatemala corregida a `10-ago-2026` y análisis de sensibilidad incorporado.
 
-**Siguiente paso:** conectar los plugins de Google Drive y GitHub para crear la carpeta del proyecto en Drive, subir todos los entregables y notebooks, crear el repositorio en GitHub y añadir enlaces directos **Open in Colab**.
+**Pendiente:**
+- Adjuntar los archivos fuente de los datos transcritos en el código (sección 2.2, punto 1): cobertura de México al 10-dic-2021, dosis municipales de Quintana Roo y puntos oficiales de Chiapas.
+- Completar el análisis municipal de México. Hoy solo cubre Quintana Roo y puntos aislados de Chiapas; no se localizaron cifras municipales oficiales de Yucatán ni de Campeche.
+- Elegir una licencia de uso para el código y los datos derivados.
