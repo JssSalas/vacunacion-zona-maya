@@ -118,7 +118,7 @@ Correlaciones de Spearman (n = 17):
 
 - Los tres municipios con más hablantes de lengua indígena quedaron por debajo del conjunto de los demás en los cuatro indicadores, pero ninguna correlación fue estadísticamente distinguible de cero. El resultado se mantiene al excluir Centro, el municipio de la capital.
 - El umbral de 10% se eligió para este análisis porque ningún municipio de Tabasco alcanza el 30% usado en Quintana Roo.
-- Las dosis se registran por lugar de aplicación: Paraíso llega a `111.6` por cada 100 personas de 18 años y más.
+- El informe no especifica si las dosis se cuentan por municipio de aplicación o de residencia. El valor de Paraíso (`111.6` por cada 100 personas de 18 años y más) es compatible con un conteo por lugar de aplicación, pero también con diferencias en el denominador.
 - El total estatal de 2021 (`2,123,466`) supera en `5.1%` a la serie federal de enero a septiembre (`2,020,081`).
 - El informe de 2021 rotula una fila como "Jalpa de Macuspana"; se interpretó como Jalpa de Méndez, el único municipio que falta en el cuadro.
 - Los esquemas completos de 2022 (`975,946`) no coinciden con la suma de segundas dosis y dosis únicas del mismo informe (`916,648`), por lo que el acumulado a 2023 es orientativo.

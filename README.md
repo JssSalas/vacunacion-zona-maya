@@ -82,7 +82,7 @@ Hay cifra oficial propia para 30 de los 270 municipios de la región (Censo 2020
 | Yucatán | 0 de 106 | Los informes de gobierno consultados solo dan totales estatales |
 | Campeche | 0 de 12 | Los informes de gobierno consultados solo dan totales estatales |
 
-En Tabasco, al 30-sep-2021, los tres municipios con 10% o más de hablantes de lengua indígena (Centla, Nacajuca y Tacotalpa) registraron 76.7 primeras dosis o dosis únicas por cada 100 personas de 18 años y más, frente a 87.5 en los otros 14. Las correlaciones con el porcentaje de hablantes (ρ = -0.04, p = 0.87) y con el porcentaje rural (ρ = -0.15, p = 0.56) fueron débiles e imprecisas. Las dosis se cuentan por lugar de aplicación, no de residencia. Las cifras de Tabasco y Quintana Roo tienen fechas distintas y no son comparables entre sí.
+En Tabasco, al 30-sep-2021, los tres municipios con 10% o más de hablantes de lengua indígena (Centla, Nacajuca y Tacotalpa) registraron 76.7 primeras dosis o dosis únicas por cada 100 personas de 18 años y más, frente a 87.5 en los otros 14. Las correlaciones con el porcentaje de hablantes (ρ = -0.04, p = 0.87) y con el porcentaje rural (ρ = -0.15, p = 0.56) fueron débiles e imprecisas. El informe de Tabasco no especifica si cuenta las dosis por municipio de aplicación o de residencia. Las cifras de Tabasco y Quintana Roo tienen fechas distintas y no son comparables entre sí.
 
 ## Ejecución en Google Colab
 

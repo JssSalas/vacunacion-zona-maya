@@ -12,7 +12,7 @@ Fuentes:
 Notas:
 - El informe de 2021 rotula una fila "Jalpa de Macuspana". Macuspana aparece en otra fila y Jalpa de Méndez
   falta, por lo que se interpreta como Jalpa de Méndez.
-- Las dosis se registran por lugar de aplicación, no de residencia. "Al menos una dosis" se aproxima con
+- El informe no especifica si las dosis se cuentan por municipio de aplicación o de residencia. "Al menos una dosis" se aproxima con
   primera dosis + dosis única; el denominador son las personas de 18 años y más del censo de 2020.
 - Los "esquemas completos" de 2022 (975,946) no coinciden con la suma de segundas dosis y dosis únicas del mismo
   informe (916,648). El acumulado a 2023 es, por tanto, orientativo.
@@ -106,7 +106,7 @@ for _, r in t[t.pct_hli >= 3].iterrows():
                    xytext=(7, -11) if r.NOM_MUN == "Jonuta" else (10, 6))
 ax[0].set_xlim(-0.8, 25.5)
 ax[1].set_xlim(10, 96)
-fig.suptitle("Tabasco, 17 municipios, 13-ene a 30-sep-2021 (dosis por lugar de aplicación)", fontsize=11, x=0.01, ha="left")
+fig.suptitle("Tabasco, 17 municipios, 13-ene a 30-sep-2021", fontsize=11, x=0.01, ha="left")
 fig.tight_layout()
 fig.savefig("fig/fig5_tabasco.png", dpi=200)
 plt.close()
